@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Predicta Intelligence – IA preditiva plug & play para qualquer ERP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Predicta Intelligence – plataforma de inteligência preditiva que se conecta a qualquer ERP para reduzir inadimplência, prever vendas, otimizar estoques e aumentar a eficiência operacional." />
+
+  <!-- Fonte Google -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --primary: #0d3b66;
+      --accent: #1b73e8;
+      --highlight: #fbbf24;
+      --bg-light: #f5f7fa;
+      --card-bg: #ffffff;
+      --text-main: #1f2933;
+      --text-muted: #6b7b8a;
+      --border-soft: #d2dbe5;
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.12);
+      --radius-lg: 22px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Montserrat", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top left, #264b7c 0, #0d3b66 40%, #081e38 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .page-wrapper {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 18px 44px;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: rgba(5, 13, 30, 0.8);
+      border-radius: var(--radius-pill);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      margin-bottom: 26px;
+    }
+
+    .navbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-logo {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .navbar-title {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .navbar-title span:first-child {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .navbar-title span:last-child {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-size: 0.82rem;
+      color: rgba(241, 245, 249, 0.85);
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 10px;
+      border-radius: 999px;
+      transition: 0.2s ease;
+    }
+
+    .nav-link:hover {
+      background: rgba(148, 163, 184, 0.24);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(27, 115, 232, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-cta:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: stretch;
+      margin-bottom: 40px;
+    }
+
+    .hero-left {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(27, 115, 232, 0.86));
+      border-radius: 26px;
+      padding: 30px 28px;
+      color: #f9fafb;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .hero-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.32);
+    }
+
+    .hero-title {
+      font-size: 2.1rem;
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span.highlight {
+      color: var(--highlight);
+    }
+
+    .hero-subtitle {
+      font-size: 0.98rem;
+      color: rgba(226, 232, 240, 0.84);
+      max-width: 480px;
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .btn-primary,
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 10px 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      transition: 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: #f97316;
+      color: #0b1120;
+      box-shadow: 0 14px 40px rgba(248, 113, 113, 0.4);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.05);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #e5e7eb;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.8rem;
+      color: rgba(209, 213, 219, 0.9);
+    }
+
+    .metric-pill {
+      padding: 6px 10px;
+      border-radius: var(--radius-pill);
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+    }
+
+    .hero-right {
+      background: var(--bg-light);
+      border-radius: 26px;
+      padding: 24px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .hero-right-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .badge-live {
+      font-size: 0.7rem;
+      background: rgba(34, 197, 94, 0.08);
+      color: #15803d;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+    }
+
+    .hero-logo-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .hero-logo {
+      max-width: 210px;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 10px 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .kpi-label {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .kpi-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .kpi-tag {
+      font-size: 0.7rem;
+      color: #15803d;
+    }
+
+    .chart-placeholder {
+      margin-top: 10px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.03), rgba(15, 23, 42, 0.08));
+      border-radius: 16px;
+      padding: 12px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    .chart-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      height: 80px;
+      margin-bottom: 4px;
+    }
+
+    .chart-bar {
+      flex: 1;
+      border-radius: 999px 999px 4px 4px;
+      background: linear-gradient(to top, #1b73e8, #8b5cf6);
+    }
+
+    .chart-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: var(--text-muted);
+    }
+
+    /* SEÇÕES */
+    main {
+      margin-top: 6px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .section-card {
+      background: var(--bg-light);
+      border-radius: 26px;
+      padding: 24px 24px 20px;
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .section-header {
+      margin-bottom: 16px;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .section-title {
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .section-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      max-width: 700px;
+    }
+
+    .two-cols {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 20px;
+      align-items: flex-start;
+      margin-top: 8px;
+    }
+
+    .list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: var(--text-main);
+    }
+
+    .list li {
+      padding: 6px 0;
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .list-bullet {
+      margin-top: 4px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .pill-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid #d0d7e2;
+      background: #ffffff;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .feature-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 14px 14px 12px;
+      border: 1px solid #e5e7eb;
+    }
+
+    .feature-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .feature-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--primary);
+    }
+
+    .feature-body {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* RODAPÉ */
+    footer {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(148, 163, 184, 0.55);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    footer a {
+      color: #e5e7eb;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVO */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .navbar {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .navbar-links {
+        width: 100%;
+        justify-content: flex-end;
+      }
+      .feature-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .two-cols {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-wrapper {
+        padding: 12px 12px 30px;
+      }
+      .navbar {
+        padding: 8px 12px;
+      }
+      .hero-left,
+      .hero-right,
+      .section-card {
+        padding: 18px 16px 16px;
+      }
+      .hero-title {
+        font-size: 1.7rem;
+      }
+      .feature-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="page-wrapper">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="navbar-left">
+        <img src="predicta_intelligence_logo_full.png" alt="Logo Predicta Intelligence" class="navbar-logo" />
+        <div class="navbar-title">
+          <span>PREDICTA INTELLIGENCE</span>
+          <span>IA preditiva plug &amp; play para qualquer ERP</span>
+        </div>
+      </div>
+      <nav class="navbar-links">
+        <a href="#mvp" class="nav-link">MVP</a>
+        <a href="#modulos" class="nav-link">Módulos</a>
+        <a href="#como-funciona" class="nav-link">Como funciona</a>
+        <a href="#contato" class="nav-cta">Quero conhecer</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-pill">
+          <span class="hero-pill-dot"></span>
+          <span>Conecte IA preditiva ao ERP que você já tem</span>
+        </div>
+        <h1 class="hero-title">
+          Transforme dados do seu
+          <span class="highlight">ERP</span>
+          em decisões preditivas sobre caixa, vendas, estoque e produção.
+        </h1>
+        <p class="hero-subtitle">
+          O Predicta Intelligence conecta-se ao seu ERP, lê o histórico transacional e devolve scores,
+          previsões e prioridades em tabelas próprias – sem trocar de sistema, sem telas novas, apenas
+          inteligência embutida no dia a dia.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contato" class="btn-primary">Agendar demonstração</a>
+          <a href="#mvp" class="btn-ghost">Ver o MVP financeiro na prática</a>
+        </div>
+
+        <div class="hero-metrics">
+          <span class="metric-pill">✓ Funciona com múltiplos ERPs</span>
+          <span class="metric-pill">✓ Foco em PMEs e médias empresas</span>
+          <span class="metric-pill">✓ ROI em poucas semanas</span>
+        </div>
+      </div>
+
+      <aside class="hero-right">
+        <div class="hero-right-header">
+          <div class="hero-right-title">Predicta Intelligence · Overview</div>
+          <div class="badge-live">Engine ativa • Atualizado automaticamente</div>
+        </div>
+
+        <div class="hero-logo-wrapper">
+          <img src="predicta_intelligence_logo.png" alt="Logo Predicta Intelligence" class="hero-logo" />
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Carteira em alto risco</div>
+            <div class="kpi-value">R$ 1,28M</div>
+            <div class="kpi-tag">36% da carteira</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Redução estimada da inadimplência</div>
+            <div class="kpi-value">-18,7%</div>
+            <div class="kpi-tag">em 6 meses*</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Clientes monitorados</div>
+            <div class="kpi-value">4.392</div>
+            <div class="kpi-tag">última execução</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Acurácia do modelo</div>
+            <div class="kpi-value">81,4%</div>
+            <div class="kpi-tag">validação out-of-sample</div>
+          </div>
+        </div>
+
+        <div class="chart-placeholder">
+          <div class="chart-bars">
+            <div class="chart-bar" style="height: 40%;"></div>
+            <div class="chart-bar" style="height: 65%;"></div>
+            <div class="chart-bar" style="height: 80%;"></div>
+            <div class="chart-bar" style="height: 55%;"></div>
+            <div class="chart-bar" style="height: 30%;"></div>
+          </div>
+          <div class="chart-labels">
+            <span>Baixo</span>
+            <span>Médio</span>
+            <span>Alto</span>
+            <span>Muito Alto</span>
+            <span>Crítico</span>
+          </div>
+          <p style="margin-top: 6px; font-size: 0.76rem; color: var(--text-muted);">
+            Distribuição da carteira por faixas de risco calculadas diariamente pelo modelo preditivo da plataforma.
+          </p>
+        </div>
+      </aside>
+    </section>
+
+    <main>
+      <!-- MVP -->
+      <section id="mvp" class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">MVP – Produto mínimo viável</div>
+          <h2 class="section-title">Começamos pela inteligência financeira, sem trocar seu ERP.</h2>
+          <p class="section-subtitle">
+            O MVP do Predicta Intelligence foca em um objetivo direto: reduzir inadimplência e melhorar previsibilidade de caixa,
+            utilizando dados históricos do seu ERP e escrevendo scores em tabelas próprias.
+          </p>
+        </div>
+
+        <div class="two-cols">
+          <ul class="list">
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>Engine silenciosa</strong><br />
+                Coleta dados via SQL ou API, calcula o risco e grava em uma tabela como <code>PI_SCORE_RECEBIVEIS</code>,
+                sem exigir que o usuário mude de tela.
+              </div>
+            </li>
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>Variáveis comportamentais</strong><br />
+                Histórico de atrasos, valores, frequência, prazos, formas de pagamento, região, segmento, entre outros
+                atributos relevantes.
+              </div>
+            </li>
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>Score, probabilidade e faixas de risco</strong><br />
+                A engine gera <code>SCORE_RISCO</code>, <code>PROB_ATRASO</code> e <code>FAIXA_RISCO</code> por título
+                e por cliente.
+              </div>
+            </li>
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>Uso imediato pela equipe de cobrança</strong><br />
+                As consultas e relatórios que o time financeiro já utiliza passam a conter colunas preditivas para
+                priorizar ações.
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <p style="font-size: 0.86rem; color: var(--text-muted); margin-bottom: 8px;">
+              Em vez de grandes projetos, começamos com um piloto de poucas semanas, focado em resultado financeiro
+              mensurável.
+            </p>
+            <div class="pill-strip">
+              <span class="pill">Menos atraso médio (DSO)</span>
+              <span class="pill">Menos inadimplência</span>
+              <span class="pill">Cobrança orientada por dados</span>
+              <span class="pill">Uso do ERP atual</span>
+              <span class="pill">Prova de valor rápida</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MÓDULOS -->
+      <section id="modulos" class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Roadmap de módulos</div>
+          <h2 class="section-title">Da carteira de clientes à cadeia toda, no seu tempo.</h2>
+          <p class="section-subtitle">
+            A plataforma foi pensada para evoluir por camadas. Você decide por onde começar e em que momento ativar
+            cada módulo.
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-tag">Predicta Finance</div>
+            <h3 class="feature-title">Inteligência financeira</h3>
+            <p class="feature-body">
+              Previsão de atraso, fluxo de caixa preditivo e priorização de cobrança. Núcleo ideal para o MVP.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-tag">Predicta Sales</div>
+            <h3 class="feature-title">Inteligência comercial</h3>
+            <p class="feature-body">
+              RFM, churn, propensão de compra e forecast de vendas para apoiar o time comercial com recomendações.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-tag">Predicta Supply</div>
+            <h3 class="feature-title">Inteligência de suprimentos</h3>
+            <p class="feature-body">
+              Previsão de demanda, estoque ótimo, classificação ABC/XYZ dinâmica e risco de ruptura por item.
+            </p>
+          </article>
+          <article class="feature-card">
+            <div class="feature-tag">Predicta Factory</div>
+            <h3 class="feature-title">Inteligência de manufatura</h3>
+            <p class="feature-body">
+              OEE automático, identificação de gargalos, lead time real e suporte à decisão para PCP e produção.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA -->
+      <section id="como-funciona" class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Arquitetura</div>
+          <h2 class="section-title">Simples de integrar, potente para escalar.</h2>
+          <p class="section-subtitle">
+            Funcionamos como uma camada de inteligência que lê o ERP e devolve previsões. Não substituímos seu sistema:
+            amplificamos o que ele já faz.
+          </p>
+        </div>
+
+        <div class="two-cols">
+          <ul class="list">
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>1. Conecte ao seu ERP</strong><br />
+                Integração via banco de dados (SQL) ou API, com leitura de dados de vendas, recebíveis, estoque e
+                produção.
+              </div>
+            </li>
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>2. Treinamos os modelos</strong><br />
+                Engine de machine learning em Python, focada em previsões claras: atraso, churn, demanda, OEE etc.
+              </div>
+            </li>
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>3. Escrevemos scores em tabelas próprias</strong><br />
+                Resultados gravados em tabelas como <code>PI_SCORE_RECEBIVEIS</code>, <code>PI_SCORE_SALES</code> e
+                semelhantes.
+              </div>
+            </li>
+            <li>
+              <span class="list-bullet"></span>
+              <div>
+                <strong>4. Seus times passam a decidir com base em previsões</strong><br />
+                BI, relatórios do próprio ERP e rotinas internas passam a consumir as novas colunas e indicadores
+                preditivos.
+              </div>
+            </li>
+          </ul>
+
+          <div>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">
+              Começamos sempre com um piloto limitado (por exemplo, somente carteira de clientes de uma unidade), para
+              validar impacto e ajustar modelos antes de expandir.
+            </p>
+            <div style="margin-top: 10px; font-size: 0.8rem; color: var(--text-muted);">
+              • Compatível com ERPs em nuvem ou on-premise.<br />
+              • Execução agendada (diária/horária) com logs e monitoramento.<br />
+              • Preparado para evoluir em direção a uma plataforma SaaS multiempresa.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <section id="contato" class="section-card">
+        <div class="section-header">
+          <div class="section-kicker">Próximo passo</div>
+          <h2 class="section-title">Quer testar o Predicta Intelligence no seu ERP?</h2>
+          <p class="section-subtitle">
+            Podemos estruturar um MVP financeiro focado em inadimplência e fluxo de caixa usando apenas o histórico que
+            você já possui. Sem trocar de sistema, sem ruptura de processo.
+          </p>
+        </div>
+
+        <div class="two-cols">
+          <div>
+            <p style="font-size: 0.9rem; margin-bottom: 10px;">
+              Envie um e-mail com uma breve descrição da sua empresa e do ERP utilizado:
+            </p>
+            <p style="font-size: 0.92rem; font-weight: 600; margin-bottom: 4px;">
+              📧 E-mail de contato
+            </p>
+            <p style="font-size: 0.9rem; margin-bottom: 14px;">
+              <a href="mailto:contato@predictaintelligence.com.br">contato@predictaintelligence.com.br</a>
+            </p>
+            <p style="font-size: 0.86rem; color: var(--text-muted);">
+              A partir daí, agendamos uma conversa para revisar cenário, dados disponíveis e o desenho do MVP mais
+              adequado para sua realidade.
+            </p>
+          </div>
+
+          <div>
+            <p style="font-size: 0.88rem; margin-bottom: 8px;">Checklist inicial típico:</p>
+            <ul class="list">
+              <li>
+                <span class="list-bullet"></span>
+                <div>ERP utilizado (nome e versão) e tipo de banco de dados ou API.</div>
+              </li>
+              <li>
+                <span class="list-bullet"></span>
+                <div>Acesso de leitura aos dados de vendas, recebíveis e clientes.</div>
+              </li>
+              <li>
+                <span class="list-bullet"></span>
+                <div>Histórico de 12–24 meses de operação.</div>
+              </li>
+              <li>
+                <span class="list-bullet"></span>
+                <div>Definição de 2–3 KPIs financeiros para medir o sucesso do piloto.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© <span id="year"></span> Predicta Intelligence. Todos os direitos reservados.</span>
+      <span>Plataforma de inteligência preditiva conectada a qualquer ERP.</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
